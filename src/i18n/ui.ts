@@ -38,6 +38,7 @@ const UI_TEXT = {
     },
     about: {
       title: "关于 AleksChen",
+      avatarAlt: "AleksChen 的头像",
       description:
         "我关注如何把全栈工程能力、AI 能力和增长目标合在一起，做出能持续迭代的产品系统。",
       introTitle: "我在做什么",
@@ -123,6 +124,7 @@ const UI_TEXT = {
     },
     about: {
       title: "About AleksChen",
+      avatarAlt: "Illustrated portrait of AleksChen",
       description:
         "I focus on combining full-stack engineering, AI capability, and growth goals into product systems that can keep improving.",
       introTitle: "What I Do",

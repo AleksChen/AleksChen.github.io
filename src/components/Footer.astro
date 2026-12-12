@@ -25,17 +25,6 @@ const { locale = "zh" } = Astro.props;
     </a>
     <div class="w-px h-4 bg-text opacity-20"></div>
     <a
-      href={config.head.links.juejin}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="hover:text-primary transition-transform hover:scale-105 flex items-center gap-1 text-sm font-bold"
-      title="Juejin"
-    >
-      <div class="i-ri:blogger-line w-5 h-5"></div>
-      <span class="opacity-80 hover:opacity-100">Blog</span>
-    </a>
-    <div class="w-px h-4 bg-text opacity-20"></div>
-    <a
       href={localizePath("/rss.xml", locale)}
       target="_blank"
       rel="noopener noreferrer"

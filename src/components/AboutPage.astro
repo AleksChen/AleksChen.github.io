@@ -1,0 +1,182 @@
+---
+import avatar from "@/assets/alekschen-avatar.webp";
+import type { Locale } from "@/i18n/config";
+import { localizePath } from "@/i18n/paths";
+import { getUiText } from "@/i18n/ui";
+import Layout from "@/layouts/Layout.astro";
+import config from "site.config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUiText(locale);
+const { github, linkedin, x, email } = config.head.links;
+const profiles = [
+  { label: "GitHub", href: github, icon: "i-ri:github-fill" },
+  { label: "LinkedIn", href: linkedin, icon: "i-ri:linkedin-box-fill" },
+  { label: "X", href: x, icon: "i-ri:twitter-x-fill" },
+];
+---
+
+<Layout
+  locale={locale}
+  title={ui.about.title}
+  description={ui.about.description}
+  seo={{
+    alternateLocales: {
+      zh: localizePath("/about", "zh"),
+      en: localizePath("/about", "en"),
+    },
+  }}
+>
+  <div class="retro-shell flex flex-col gap-8">
+    <section class="profile retro-panel p-5 md:p-8" aria-labelledby="profile-title">
+      <img
+        class="profile-avatar"
+        src={avatar.src}
+        width={avatar.width}
+        height={avatar.height}
+        alt={ui.about.avatarAlt}
+      />
+      <div class="profile-heading">
+        <h1 class="page-title" id="profile-title">{ui.about.title}</h1>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {ui.home.identity.map((label) => <span class="retro-chip">{label}</span>)}
+        </div>
+      </div>
+      <p class="profile-description page-description">{ui.about.description}</p>
+      <nav class="profile-links flex flex-wrap gap-3" aria-label={ui.about.contactTitle}>
+        {profiles.map(({ label, href, icon }) => (
+          <a class="retro-link-button" href={href} target="_blank" rel="noopener noreferrer">
+            <span class={icon} aria-hidden="true"></span>
+            <span class:list={[label === "X" && "sr-only"]}>{label}</span>
+          </a>
+        ))}
+        <a class="retro-link-button" href={`mailto:${email}`}>
+          <span class="i-ri:mail-line" aria-hidden="true"></span>
+          <span class="profile-email">{email}</span>
+        </a>
+      </nav>
+    </section>
+
+    <section class="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+      <article class="retro-panel-soft p-5 md:p-6">
+        <h2 class="mb-3 text-2xl font-black text-text">
+          {ui.about.introTitle}
+        </h2>
+        <p class="leading-8 text-text-muted">{ui.about.intro}</p>
+      </article>
+
+      <article class="retro-panel-soft p-5 md:p-6">
+        <h2 class="mb-4 text-2xl font-black text-text">
+          {ui.about.buildTitle}
+        </h2>
+        <ul class="grid gap-3">
+          {
+            ui.about.buildItems.map((item) => (
+              <li class="flex gap-3 text-sm font-bold leading-7 text-text-muted">
+                <span class="mt-2 h-2 w-2 shrink-0 border-2 border-text bg-accent" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </section>
+
+    <section id="skills" class="retro-panel p-5 md:p-6">
+      <div class="mb-4 flex items-end justify-between gap-4 border-b-2 border-text pb-3">
+        <h2 class="text-2xl font-black text-text">{ui.about.skillsTitle}</h2>
+        <div class="i-ri:stack-line h-6 w-6 text-primary"></div>
+      </div>
+      <div class="grid gap-3 md:grid-cols-2">
+        {
+          ui.about.skills.map((skill) => (
+            <div class="rounded border-2 border-border bg-bg-secondary p-4 text-sm font-bold leading-7 text-text-muted">
+              {skill}
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="projects" class="retro-panel p-5 md:p-6">
+      <div class="mb-4 flex items-end justify-between gap-4 border-b-2 border-text pb-3">
+        <h2 class="text-2xl font-black text-text">
+          {ui.about.projectsTitle}
+        </h2>
+        <div class="i-ri:rocket-line h-6 w-6 text-primary"></div>
+      </div>
+      <p class="leading-8 text-text-muted">{ui.about.projects}</p>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .profile {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    grid-template-areas:
+      "avatar heading"
+      "description description"
+      "links links";
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .profile-avatar {
+    grid-area: avatar;
+    width: 100%;
+    height: auto;
+    border: var(--retro-border);
+    border-radius: var(--surface-radius);
+  }
+
+  .profile-heading {
+    grid-area: heading;
+  }
+
+  .profile-heading h1 {
+    font-size: clamp(1.5rem, 5vw, 3.75rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .profile-description {
+    grid-area: description;
+  }
+
+  .profile-links {
+    grid-area: links;
+  }
+
+  .profile-links a {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    max-width: 100%;
+    padding-inline: 0.75rem;
+  }
+
+  .profile-email {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .profile-links a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 40rem) {
+    .profile {
+      grid-template-columns: clamp(8rem, 18vw, 12rem) minmax(0, 1fr);
+      grid-template-areas:
+        "avatar heading"
+        "avatar description"
+        "avatar links";
+      column-gap: 2rem;
+    }
+  }
+</style>
