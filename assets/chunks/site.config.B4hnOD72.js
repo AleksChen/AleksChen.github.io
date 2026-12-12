@@ -5,7 +5,8 @@ const config = {
     description: "AleksChen's technical notes on full-stack engineering, AI building, and growth engineering.",
     links: {
       github: "https://github.com/AleksChen",
-      juejin: "https://juejin.cn/user/254742428393742",
+      linkedin: "https://www.linkedin.com/in/alekschen",
+      x: "https://x.com/alekschen9527",
       email: "wenwuchen1948@gmail.com"
     }
   },

@@ -1,14 +1,14 @@
 import { c as createAstro, a as createComponent, m as maybeRenderHead, d as addAttribute, b as renderTemplate, u as unescapeHTML, e as renderScript, g as defineScriptVars, r as renderComponent, f as renderSlot, h as renderHead } from './astro/server.Dx2-getx.js';
-/* empty css                         */
+/* empty css                        */
 import { l as localizePath, g as getLocaleFromPathname, L as LOCALE_META, D as DEFAULT_LOCALE, s as switchLocalePath } from './paths.DNySdH00.js';
-import { c as config } from './site.config.DxkcwOHP.js';
+import { c as config } from './site.config.B4hnOD72.js';
 
 const $$Astro$2 = createAstro("https://alekschen.github.io");
 const $$Footer = createComponent(($$result, $$props, $$slots) => {
   const Astro2 = $$result.createAstro($$Astro$2, $$props, $$slots);
   Astro2.self = $$Footer;
   const { locale = "zh" } = Astro2.props;
-  return renderTemplate`${maybeRenderHead()}<footer class="mt-12 border-t-2 border-text bg-bg/80"> <div class="retro-shell flex flex-col items-center gap-4 px-4 py-8"> <div class="flex flex-wrap items-center justify-center gap-4"> <a${addAttribute(config.head.links.github, "href")} target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-transform hover:scale-105 flex items-center gap-1 text-sm font-bold" title="GitHub"> <div class="i-ri:github-fill w-5 h-5"></div> <span class="opacity-80 hover:opacity-100">GitHub</span> </a> <div class="w-px h-4 bg-text opacity-20"></div> <a${addAttribute(config.head.links.juejin, "href")} target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-transform hover:scale-105 flex items-center gap-1 text-sm font-bold" title="Juejin"> <div class="i-ri:blogger-line w-5 h-5"></div> <span class="opacity-80 hover:opacity-100">Blog</span> </a> <div class="w-px h-4 bg-text opacity-20"></div> <a${addAttribute(localizePath("/rss.xml", locale), "href")} target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-transform hover:scale-105 flex items-center gap-1 text-sm font-bold" title="RSS"> <div class="i-ri:rss-line w-5 h-5"></div> <span class="opacity-80 hover:opacity-100">RSS</span> </a> </div> <small class="flex min-h-10 w-full max-w-[720px] items-center justify-center text-center text-xs font-bold text-text-muted"> <a${addAttribute(config.footer.copyrightUrl, "href")} target="_blank" rel="noopener noreferrer"> ${`\xA9 ${(/* @__PURE__ */ new Date()).getFullYear()} ${config.footer.copyright} \xB7 AI Builder / Growth Engineer / Full-stack`} </a> </small> </div> </footer>`;
+  return renderTemplate`${maybeRenderHead()}<footer class="mt-12 border-t-2 border-text bg-bg/80"> <div class="retro-shell flex flex-col items-center gap-4 px-4 py-8"> <div class="flex flex-wrap items-center justify-center gap-4"> <a${addAttribute(config.head.links.github, "href")} target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-transform hover:scale-105 flex items-center gap-1 text-sm font-bold" title="GitHub"> <div class="i-ri:github-fill w-5 h-5"></div> <span class="opacity-80 hover:opacity-100">GitHub</span> </a> <div class="w-px h-4 bg-text opacity-20"></div> <a${addAttribute(localizePath("/rss.xml", locale), "href")} target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-transform hover:scale-105 flex items-center gap-1 text-sm font-bold" title="RSS"> <div class="i-ri:rss-line w-5 h-5"></div> <span class="opacity-80 hover:opacity-100">RSS</span> </a> </div> <small class="flex min-h-10 w-full max-w-[720px] items-center justify-center text-center text-xs font-bold text-text-muted"> <a${addAttribute(config.footer.copyrightUrl, "href")} target="_blank" rel="noopener noreferrer"> ${`\xA9 ${(/* @__PURE__ */ new Date()).getFullYear()} ${config.footer.copyright} \xB7 AI Builder / Growth Engineer / Full-stack`} </a> </small> </div> </footer>`;
 }, "/home/runner/work/AleksChen.github.io/AleksChen.github.io/src/components/Footer.astro", void 0);
 
 var __freeze$1 = Object.freeze;
@@ -129,6 +129,7 @@ const UI_TEXT = {
     },
     about: {
       title: "关于 AleksChen",
+      avatarAlt: "AleksChen 的头像",
       description: "我关注如何把全栈工程能力、AI 能力和增长目标合在一起，做出能持续迭代的产品系统。",
       introTitle: "我在做什么",
       intro: "我是 AleksChen，首先是一名全栈工程师，关注从前端体验、后端服务到工程化交付的完整链路；同时也是 AI Builder，持续把 AI 编程、Agent 工作流和人机协作落到真实项目、工具与自动化流程里。",
@@ -208,6 +209,7 @@ const UI_TEXT = {
     },
     about: {
       title: "About AleksChen",
+      avatarAlt: "Illustrated portrait of AleksChen",
       description: "I focus on combining full-stack engineering, AI capability, and growth goals into product systems that can keep improving.",
       introTitle: "What I Do",
       intro: "I'm AleksChen, first a full-stack engineer focused on the complete delivery path from frontend experience and backend services to reliable engineering systems. I am also an AI Builder, turning AI coding, agent workflows, and human-AI collaboration into practical projects, tools, and automation.",

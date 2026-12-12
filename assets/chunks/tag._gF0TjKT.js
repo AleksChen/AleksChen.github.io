@@ -1,6 +1,6 @@
 import { a as createComponent, m as maybeRenderHead, e as renderScript, b as renderTemplate, c as createAstro, d as addAttribute, r as renderComponent } from './astro/server.Dx2-getx.js';
 import { l as localizePath } from './paths.DNySdH00.js';
-import { g as getUiText, $ as $$Layout } from './Layout.CKAdfJZV.js';
+import { g as getUiText, $ as $$Layout } from './Layout.BT9R41Bk.js';
 /* empty css                         */
 
 const $$Mountain = createComponent(($$result, $$props, $$slots) => {
